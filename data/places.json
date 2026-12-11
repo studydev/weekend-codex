@@ -180,6 +180,51 @@
       "desc": "소래산 자락의 숲길과 청룡약수터",
       "kind": "산림욕장",
       "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401030000"
+    },
+    {
+      "region": "제주",
+      "name": "한라산",
+      "lat": 33.36167,
+      "lng": 126.52917,
+      "desc": "정상에 백록담이 있는 제주의 화산",
+      "kind": "산",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500685"
+    },
+    {
+      "region": "제주",
+      "name": "성산일출봉",
+      "lat": 33.4585,
+      "lng": 126.942,
+      "desc": "해돋이로 이름난 제주 동쪽의 분화구",
+      "kind": "오름",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349"
+    },
+    {
+      "region": "제주",
+      "name": "협재해수욕장",
+      "lat": 33.392481,
+      "lng": 126.238986,
+      "desc": "비양도가 보이는 하얀 모래 해변",
+      "kind": "해변",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500697"
+    },
+    {
+      "region": "제주",
+      "name": "천지연폭포",
+      "lat": 33.24693,
+      "lng": 126.55453,
+      "desc": "난대림 산책로 끝에서 만나는 폭포",
+      "kind": "폭포",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500618"
+    },
+    {
+      "region": "제주",
+      "name": "국립제주박물관",
+      "lat": 33.513797,
+      "lng": 126.54791,
+      "desc": "제주의 역사와 문화유산을 만나는 전시",
+      "kind": "박물관",
+      "source": "https://jeju.museum.go.kr/html/kr/"
     }
   ]
 }
