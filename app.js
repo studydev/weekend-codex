@@ -14,8 +14,36 @@ const mapStatus = document.querySelector("#map-status");
 let map;
 let markers;
 
+function showPlacePhoto(card, place) {
+  if (typeof place.image !== "string") return;
+
+  const isIllustration = /^images\/[a-z0-9-]+\.svg$/i.test(place.image);
+  if (!isIllustration && !place.image.startsWith("https://")) return;
+
+  const media = card.querySelector(".place-media");
+  const photo = card.querySelector(".place-photo");
+  photo.alt = isIllustration ? `${place.name} 임시 그림` : `${place.name} 사진`;
+  photo.addEventListener("error", () => { media.hidden = true; }, { once: true });
+  media.hidden = false;
+  photo.src = place.image;
+
+  const credit = place.imageCredit;
+  if (typeof credit?.source === "string" && credit.source.startsWith("https://") &&
+      typeof credit.licenseUrl === "string" && credit.licenseUrl.startsWith("https://")) {
+    const sourceLink = card.querySelector(".photo-source");
+    sourceLink.href = credit.source;
+    sourceLink.textContent = `사진 제공 ${credit.author}`;
+
+    const licenseLink = card.querySelector(".photo-license");
+    licenseLink.href = credit.licenseUrl;
+    licenseLink.textContent = credit.license;
+    card.querySelector(".place-photo-credit").hidden = false;
+  }
+}
+
 function placeCard(place) {
   const card = placeTemplate.content.firstElementChild.cloneNode(true);
+  showPlacePhoto(card, place);
   card.querySelector(".place-icon").dataset.kind = place.kind;
   card.querySelector(".place-kind").textContent = place.kind;
   card.querySelector(".place-name").textContent = place.name;
