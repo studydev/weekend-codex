@@ -1,4 +1,5 @@
 const regionButtons = document.querySelector("#region-buttons");
+const indoorFilter = document.querySelector("#indoor-only");
 const resultsHeading = document.querySelector(".results-heading");
 const resultsLayout = document.querySelector("#results-layout");
 const resultsTitle = document.querySelector("#results-title");
@@ -124,12 +125,15 @@ function showMap(places, cards) {
   }
 }
 
-function showRegion(region, places) {
+function showRegion(region, places, indoorOnly) {
+  indoorFilter.setAttribute("aria-pressed", String(indoorOnly));
   for (const button of regionButtons.children) {
     button.setAttribute("aria-pressed", String(button.value === region));
   }
 
-  const matches = places.filter((place) => place.region === region);
+  const matches = places.filter((place) =>
+    place.region === region && (!indoorOnly || place.indoor === true)
+  );
   resultsTitle.textContent = `${region} 추천 여행지`;
   resultsHeading.hidden = false;
   placeCount.textContent = `${matches.length}곳`;
@@ -137,7 +141,9 @@ function showRegion(region, places) {
   placeList.replaceChildren(...cards);
   resultsLayout.hidden = matches.length === 0;
   showMap(matches, cards);
-  status.textContent = `${region}에 등록된 여행지가 아직 없어요.`;
+  status.textContent = indoorOnly
+    ? `${region}에 등록된 실내 여행지가 아직 없어요.`
+    : `${region}에 등록된 여행지가 아직 없어요.`;
   status.hidden = matches.length > 0;
 }
 
@@ -146,17 +152,29 @@ function showDataset({ regions, places }) {
     throw new Error("Invalid places data");
   }
 
+  let selectedRegion = regions[0];
+  let indoorOnly = false;
+  const render = () => showRegion(selectedRegion, places, indoorOnly);
+
+  indoorFilter.onclick = () => {
+    indoorOnly = !indoorOnly;
+    render();
+  };
+
   const buttons = regions.map((region) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = region;
     button.value = region;
-    button.addEventListener("click", () => showRegion(region, places));
+    button.addEventListener("click", () => {
+      selectedRegion = region;
+      render();
+    });
     return button;
   });
 
   regionButtons.replaceChildren(...buttons);
-  showRegion(regions[0], places);
+  render();
   filePicker.hidden = true;
 }
 

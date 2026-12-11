@@ -36,7 +36,10 @@
 
         <div class="results-heading" hidden>
           <h3 id="results-title"></h3>
-          <p id="place-count" class="place-count" aria-live="polite"></p>
+          <div class="results-controls">
+            <p id="place-count" class="place-count" aria-live="polite"></p>
+            <button id="indoor-only" class="indoor-filter" type="button" aria-pressed="false">실내만</button>
+          </div>
         </div>
         <div id="results-layout" class="results-layout" hidden>
           <section class="map-panel">
