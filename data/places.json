@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주"],
+  "regions": ["서울", "부산", "강릉", "경기도 시흥시", "제주"],
   "places": [
     {
       "region": "서울",
@@ -135,6 +135,51 @@
       "desc": "정동진 바닷가에 대형 모래시계가 있는 공원",
       "kind": "공원",
       "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=f6e58315-7057-445e-a132-9621b33561fb"
+    },
+    {
+      "region": "경기도 시흥시",
+      "name": "시흥갯골생태공원",
+      "lat": 37.389771,
+      "lng": 126.78124,
+      "desc": "옛 염전과 갯골을 따라 걷는 생태공원",
+      "kind": "공원",
+      "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401070000"
+    },
+    {
+      "region": "경기도 시흥시",
+      "name": "오이도 빨강등대",
+      "lat": 37.345542,
+      "lng": 126.68749,
+      "desc": "서해 노을을 바라보는 오이도의 등대",
+      "kind": "등대",
+      "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401110000"
+    },
+    {
+      "region": "경기도 시흥시",
+      "name": "시흥오이도박물관",
+      "lat": 37.335185,
+      "lng": 126.691253,
+      "desc": "오이도에서 나온 선사 유물을 만나는 곳",
+      "kind": "박물관",
+      "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401130000"
+    },
+    {
+      "region": "경기도 시흥시",
+      "name": "연꽃테마파크",
+      "lat": 37.400753,
+      "lng": 126.80841,
+      "desc": "관곡지 곁에 연꽃과 수련이 피는 공원",
+      "kind": "공원",
+      "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401050000"
+    },
+    {
+      "region": "경기도 시흥시",
+      "name": "소래산산림욕장",
+      "lat": 37.450323,
+      "lng": 126.78276,
+      "desc": "소래산 자락의 숲길과 청룡약수터",
+      "kind": "산림욕장",
+      "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401030000"
     }
   ]
 }
