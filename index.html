@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fc">
+    <title>주말 나들이</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-width brand">
+        <span class="brand-mark" aria-hidden="true"><span class="pin"></span></span>
+        <span>주말 나들이</span>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="hero-content">
+          <h1 id="intro-title">이번 주말 <br>어디 놀러가지?</h1>
+          <a class="hero-link" href="#destinations">지역 고르기</a>
+        </div>
+      </section>
+
+      <section id="destinations" class="destinations" aria-labelledby="region-title" tabindex="-1">
+        <div class="region-picker">
+          <h2 id="region-title">지역 선택</h2>
+          <div id="region-buttons" class="region-buttons" role="group" aria-labelledby="region-title"></div>
+        </div>
+
+        <div class="results-heading" hidden>
+          <h3 id="results-title"></h3>
+          <p id="place-count" class="place-count" aria-live="polite"></p>
+        </div>
+        <ul id="place-list" class="place-list" aria-labelledby="results-title" hidden></ul>
+        <p id="status" class="status" role="status">여행지를 불러오는 중이에요.</p>
+        <div id="file-picker" class="file-picker" hidden>
+          <button id="choose-file" type="button">장소 데이터 열기</button>
+          <input id="places-file" type="file" accept=".json,application/json" aria-label="장소 데이터 파일" hidden>
+        </div>
+        <noscript>여행지를 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+      </section>
+    </main>
+
+    <template id="place-template">
+      <li class="place-card">
+        <div class="card-top">
+          <span class="place-icon" aria-hidden="true"></span>
+          <span class="place-kind"></span>
+        </div>
+        <h4 class="place-name"></h4>
+        <p class="place-description"></p>
+        <a class="place-source" target="_blank" rel="noopener noreferrer">공식 안내</a>
+      </li>
+    </template>
+  </body>
+</html>
