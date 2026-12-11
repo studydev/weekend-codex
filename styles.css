@@ -7,6 +7,7 @@
   --line: #dce5f1;
   --surface: #f4f7fc;
   --pale-blue: #eaf1ff;
+  --card-radius: 1rem;
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   background: var(--surface);
   color: var(--ink);
@@ -196,9 +197,83 @@ button { font: inherit; }
   white-space: nowrap;
 }
 
-.place-list {
+.results-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: "cards map";
+  align-items: start;
+  gap: 1rem;
+}
+
+.map-panel {
+  grid-area: map;
+  position: sticky;
+  top: 1rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: white;
+  box-shadow: 0 2px 5px #17345607;
+}
+
+.map-panel h4 {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.places-map {
+  position: relative;
+  isolation: isolate;
+  height: clamp(20rem, 39vw, 29rem);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--pale-blue);
+}
+
+.map-status {
+  padding: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.map-marker > span {
+  position: absolute;
+  inset: 3px 2px auto;
+  width: 24px;
+  height: 24px;
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 4px;
+  background: var(--blue);
+  box-shadow: 0 2px 5px #12223c4d;
+  transform: rotate(-45deg);
+}
+
+.map-marker > span::after {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: white;
+  content: "";
+}
+
+.map-marker.is-selected > span {
+  background: var(--blue-dark);
+  box-shadow: 0 0 0 3px #1454d44d, 0 2px 5px #12223c4d;
+}
+
+.places-map .leaflet-popup-content {
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+
+.place-list {
+  grid-area: cards;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   padding: 0;
   margin: 0;
@@ -211,9 +286,14 @@ button { font: inherit; }
   min-width: 0;
   padding: 1.25rem 1.35rem 1.15rem;
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: var(--card-radius);
   background: white;
   box-shadow: 0 2px 5px #17345607;
+}
+
+.place-card.is-selected {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px #1454d426;
 }
 
 .card-top {
@@ -297,7 +377,7 @@ button { font: inherit; }
 .place-kind {
   padding: 0.2rem 0.65rem;
   border-radius: 2rem;
-  background: var(--surface);
+  background: var(--pale-blue);
   color: var(--blue-dark);
   font-size: 0.875rem;
   font-weight: 700;
@@ -317,12 +397,39 @@ button { font: inherit; }
   overflow-wrap: anywhere;
 }
 
-.place-source {
-  align-self: flex-start;
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
   margin-top: auto;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--line);
+}
+
+.place-map-button, .place-source {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
   color: var(--blue-dark);
   font-size: 0.875rem;
   font-weight: 750;
+}
+
+.place-map-button {
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--pale-blue);
+  cursor: pointer;
+}
+
+.place-map-button:hover, .place-card.is-selected .place-map-button {
+  background: var(--blue);
+  color: white;
+}
+
+.place-source {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -341,8 +448,14 @@ button { font: inherit; }
 
 .file-picker { margin-top: 1rem; text-align: center; }
 
+@media (min-width: 54.01rem) and (max-width: 65rem) {
+  .place-list { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 54rem) {
-  .place-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .results-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "cards"; }
+  .map-panel { position: static; }
+  .places-map { height: clamp(21rem, 50vw, 24rem); }
 }
 
 @media (max-width: 37rem) {
@@ -355,5 +468,6 @@ button { font: inherit; }
   .region-buttons { width: 100%; }
   .region-buttons button { flex: 1 1 3rem; min-width: 0; }
   .results-heading { margin-top: 1.5rem; }
+  .map-panel { padding: 0.875rem; }
   .place-list { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 }

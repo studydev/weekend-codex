@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f7fc">
     <title>주말 나들이</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -34,7 +38,14 @@
           <h3 id="results-title"></h3>
           <p id="place-count" class="place-count" aria-live="polite"></p>
         </div>
-        <ul id="place-list" class="place-list" aria-labelledby="results-title" hidden></ul>
+        <div id="results-layout" class="results-layout" hidden>
+          <section class="map-panel">
+            <h4 id="map-title">여행지 지도</h4>
+            <div id="places-map" class="places-map" role="region" aria-labelledby="map-title" hidden></div>
+            <p id="map-status" class="map-status" role="status" hidden></p>
+          </section>
+          <ul id="place-list" class="place-list" aria-labelledby="results-title"></ul>
+        </div>
         <p id="status" class="status" role="status">여행지를 불러오는 중이에요.</p>
         <div id="file-picker" class="file-picker" hidden>
           <button id="choose-file" type="button">장소 데이터 열기</button>
@@ -52,7 +63,10 @@
         </div>
         <h4 class="place-name"></h4>
         <p class="place-description"></p>
-        <a class="place-source" target="_blank" rel="noopener noreferrer">공식 안내</a>
+        <div class="card-actions">
+          <button class="place-map-button" type="button" hidden>지도에서 보기</button>
+          <a class="place-source" target="_blank" rel="noopener noreferrer">공식 안내</a>
+        </div>
       </li>
     </template>
   </body>

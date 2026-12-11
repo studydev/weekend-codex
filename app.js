@@ -1,5 +1,6 @@
 const regionButtons = document.querySelector("#region-buttons");
 const resultsHeading = document.querySelector(".results-heading");
+const resultsLayout = document.querySelector("#results-layout");
 const resultsTitle = document.querySelector("#results-title");
 const placeCount = document.querySelector("#place-count");
 const placeList = document.querySelector("#place-list");
@@ -7,9 +8,14 @@ const placeTemplate = document.querySelector("#place-template");
 const status = document.querySelector("#status");
 const filePicker = document.querySelector("#file-picker");
 const placesFile = document.querySelector("#places-file");
+const mapContainer = document.querySelector("#places-map");
+const mapStatus = document.querySelector("#map-status");
+
+let map;
+let markers;
 
 function placeCard(place) {
-  const card = placeTemplate.content.cloneNode(true);
+  const card = placeTemplate.content.firstElementChild.cloneNode(true);
   card.querySelector(".place-icon").dataset.kind = place.kind;
   card.querySelector(".place-kind").textContent = place.kind;
   card.querySelector(".place-name").textContent = place.name;
@@ -30,6 +36,94 @@ function placeCard(place) {
   return card;
 }
 
+function hasCoordinates({ lat, lng }) {
+  return Number.isFinite(lat) && Math.abs(lat) <= 90 &&
+    Number.isFinite(lng) && Math.abs(lng) <= 180;
+}
+
+function createMap(leaflet) {
+  map = leaflet.map(mapContainer, { scrollWheelZoom: false, zoomControl: false });
+  leaflet.control.zoom({ zoomInTitle: "확대", zoomOutTitle: "축소" }).addTo(map);
+
+  const tiles = leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  });
+  tiles.on("load", () => {
+    mapStatus.hidden = mapContainer.hidden || !!mapContainer.querySelector(".leaflet-tile-loaded");
+    if (!mapStatus.hidden) mapStatus.textContent = "지도 배경을 불러오지 못했어요.";
+  });
+  tiles.addTo(map);
+  markers = leaflet.featureGroup().addTo(map);
+}
+
+function addMapMarker(leaflet, place, card, icon) {
+  const label = document.createElement("strong");
+  label.textContent = place.name;
+
+  const marker = leaflet.marker([place.lat, place.lng], { icon, title: place.name })
+    .bindPopup(label)
+    .addTo(markers);
+  const markerElement = marker.getElement();
+  markerElement.setAttribute("aria-label", place.name);
+
+  const mapButton = card.querySelector(".place-map-button");
+  mapButton.hidden = false;
+  mapButton.setAttribute("aria-label", `${place.name} 지도에서 보기`);
+  mapButton.setAttribute("aria-controls", "places-map");
+  mapButton.addEventListener("click", () => {
+    marker.openPopup();
+    mapContainer.scrollIntoView({ block: "nearest" });
+  });
+
+  marker.on("popupopen", () => {
+    card.classList.add("is-selected");
+    markerElement.classList.add("is-selected");
+    marker.setZIndexOffset(1000);
+  });
+  marker.on("popupclose", () => {
+    card.classList.remove("is-selected");
+    markerElement.classList.remove("is-selected");
+    marker.setZIndexOffset(0);
+  });
+}
+
+function showMap(places, cards) {
+  markers?.clearLayers();
+  const leaflet = window.L;
+  const locations = places.map((place, index) => ({ place, card: cards[index] }))
+    .filter(({ place }) => hasCoordinates(place));
+  const hasLocations = locations.length > 0;
+  const canShowMap = hasLocations && !!leaflet;
+  mapContainer.hidden = !canShowMap;
+  mapStatus.hidden = canShowMap;
+
+  if (!canShowMap) {
+    mapStatus.textContent = hasLocations ? "지도를 불러오지 못했어요." : "지도에 표시할 장소가 아직 없어요.";
+    return;
+  }
+
+  if (!map) createMap(leaflet);
+  map.invalidateSize({ pan: false });
+  map.fitBounds(locations.map(({ place }) => [place.lat, place.lng]), {
+    paddingTopLeft: [28, 84],
+    paddingBottomRight: [28, 28],
+    maxZoom: 14,
+    animate: false,
+  });
+
+  const icon = leaflet.divIcon({
+    className: "map-marker",
+    html: '<span aria-hidden="true"></span>',
+    iconSize: [28, 32],
+    iconAnchor: [14, 29],
+    popupAnchor: [0, -26],
+  });
+  for (const { place, card } of locations) {
+    addMapMarker(leaflet, place, card, icon);
+  }
+}
+
 function showRegion(region, places) {
   for (const button of regionButtons.children) {
     button.setAttribute("aria-pressed", String(button.value === region));
@@ -39,8 +133,10 @@ function showRegion(region, places) {
   resultsTitle.textContent = `${region} 추천 여행지`;
   resultsHeading.hidden = false;
   placeCount.textContent = `${matches.length}곳`;
-  placeList.replaceChildren(...matches.map(placeCard));
-  placeList.hidden = matches.length === 0;
+  const cards = matches.map(placeCard);
+  placeList.replaceChildren(...cards);
+  resultsLayout.hidden = matches.length === 0;
+  showMap(matches, cards);
   status.textContent = `${region}에 등록된 여행지가 아직 없어요.`;
   status.hidden = matches.length > 0;
 }
