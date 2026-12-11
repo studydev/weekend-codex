@@ -15,6 +15,7 @@
       "lng": 126.9768,
       "desc": "근정전과 경회루가 있는 조선의 법궁",
       "kind": "궁궐",
+      "indoor": false,
       "source": "https://korean.visitseoul.net/palace/%EB%8F%84%EB%B3%B4%EA%B4%80%EA%B4%91-%EA%B2%BD%EB%B3%B5%EA%B6%81/KON000608"
     },
     {
@@ -31,6 +32,7 @@
       "lng": 126.9933,
       "desc": "바위 봉우리와 계곡이 이어지는 산",
       "kind": "산",
+      "indoor": false,
       "source": "https://korean.visitseoul.net/area/%EB%B6%81%ED%95%9C%EC%82%B0%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90/KOP000369"
     },
     {
@@ -47,6 +49,7 @@
       "lng": 126.98037,
       "desc": "한국의 역사와 문화를 보여 주는 유물 전시",
       "kind": "박물관",
+      "indoor": true,
       "source": "https://korean.visitseoul.net/attractions1/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80/KOP000433"
     },
     {
@@ -63,6 +66,7 @@
       "lng": 126.988276,
       "desc": "남산 정상에서 서울을 내려다보는 전망대",
       "kind": "전망대",
+      "indoor": false,
       "source": "https://korean.visitseoul.net/attractions/%EB%82%A8%EC%82%B0%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C/KOP000036"
     },
     {
@@ -79,6 +83,7 @@
       "lng": 126.98361,
       "desc": "전통 한옥이 이어지는 종로의 골목",
       "kind": "마을",
+      "indoor": false,
       "source": "https://korean.visitseoul.net/walking-tour/%EB%8F%84%EB%B3%B4%EA%B4%80%EA%B4%91-%EB%B6%81%EC%B4%8C%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84/KON000622"
     },
     {
@@ -95,6 +100,7 @@
       "lng": 129.16053,
       "desc": "넓은 백사장 뒤로 도심이 펼쳐지는 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=36f54304-e9a8-4615-9226-eb749bf6ce75"
     },
     {
@@ -111,6 +117,7 @@
       "lng": 129.12056,
       "desc": "광안대교와 바다를 함께 보는 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?big_area=6&big_category=A01&cotid=98763dd6-119d-4e32-910e-a40652334bda&mid_category=A0101"
     },
     {
@@ -127,6 +134,7 @@
       "lng": 129.08699,
       "desc": "영도 끝자락의 해안 절벽과 등대",
       "kind": "해안",
+      "indoor": false,
       "source": "https://www.busan.go.kr/bhpplace0401/"
     },
     {
@@ -143,6 +151,7 @@
       "lng": 129.0088,
       "desc": "산비탈 골목마다 예술 작품이 있는 마을",
       "kind": "마을",
+      "indoor": false,
       "source": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=365"
     },
     {
@@ -159,6 +168,7 @@
       "lng": 129.08032,
       "desc": "옛 배와 어업 유물로 만나는 해양 문화",
       "kind": "박물관",
+      "indoor": true,
       "source": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=257"
     },
     {
@@ -175,6 +185,7 @@
       "lng": 128.90909,
       "desc": "백사장과 소나무 숲이 나란한 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=2808fb3b-c9d1-4ded-be3d-044f9c34411d"
     },
     {
@@ -191,6 +202,7 @@
       "lng": 128.94927,
       "desc": "바닷가를 따라 커피거리가 이어지는 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=f9d3fd78-55bd-4d5c-90fe-25af7ffa76a0"
     },
     {
@@ -207,6 +219,7 @@
       "lng": 128.877776,
       "desc": "율곡 이이가 태어난 조선 시대 고택",
       "kind": "고택",
+      "indoor": false,
       "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=679100b3-4c51-452c-8ca1-ee196477cce1"
     },
     {
@@ -223,6 +236,7 @@
       "lng": 128.88481,
       "desc": "연못과 정자 활래정이 있는 조선 시대 고택",
       "kind": "고택",
+      "indoor": false,
       "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c34935ed-c697-4483-b150-fc20f1f32493"
     },
     {
@@ -239,6 +253,7 @@
       "lng": 129.03797,
       "desc": "정동진 바닷가에 대형 모래시계가 있는 공원",
       "kind": "공원",
+      "indoor": false,
       "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=f6e58315-7057-445e-a132-9621b33561fb"
     },
     {
@@ -255,6 +270,7 @@
       "lng": 126.78124,
       "desc": "옛 염전과 갯골을 따라 걷는 생태공원",
       "kind": "공원",
+      "indoor": false,
       "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401070000"
     },
     {
@@ -271,6 +287,7 @@
       "lng": 126.68749,
       "desc": "서해 노을을 바라보는 오이도의 등대",
       "kind": "등대",
+      "indoor": false,
       "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401110000"
     },
     {
@@ -287,6 +304,7 @@
       "lng": 126.691253,
       "desc": "오이도에서 나온 선사 유물을 만나는 곳",
       "kind": "박물관",
+      "indoor": true,
       "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401130000"
     },
     {
@@ -303,6 +321,7 @@
       "lng": 126.80841,
       "desc": "관곡지 곁에 연꽃과 수련이 피는 공원",
       "kind": "공원",
+      "indoor": false,
       "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401050000"
     },
     {
@@ -319,6 +338,7 @@
       "lng": 126.78276,
       "desc": "소래산 자락의 숲길과 청룡약수터",
       "kind": "산림욕장",
+      "indoor": false,
       "source": "https://www.siheung.go.kr/cultour/contents.do?mId=0401030000"
     },
     {
@@ -335,6 +355,7 @@
       "lng": 126.52917,
       "desc": "정상에 백록담이 있는 제주의 화산",
       "kind": "산",
+      "indoor": false,
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500685"
     },
     {
@@ -351,6 +372,7 @@
       "lng": 126.942,
       "desc": "해돋이로 이름난 제주 동쪽의 분화구",
       "kind": "오름",
+      "indoor": false,
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349"
     },
     {
@@ -367,6 +389,7 @@
       "lng": 126.238986,
       "desc": "비양도가 보이는 하얀 모래 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500697"
     },
     {
@@ -383,6 +406,7 @@
       "lng": 126.55453,
       "desc": "난대림 산책로 끝에서 만나는 폭포",
       "kind": "폭포",
+      "indoor": false,
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500618"
     },
     {
@@ -399,6 +423,7 @@
       "lng": 126.54791,
       "desc": "제주의 역사와 문화유산을 만나는 전시",
       "kind": "박물관",
+      "indoor": true,
       "source": "https://jeju.museum.go.kr/html/kr/"
     }
   ]
